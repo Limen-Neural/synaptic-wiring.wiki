@@ -1,5 +1,9 @@
 # Channel Router
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Module:** `src/router.rs`
 
 Generic multi-channel SNN router: integrates channel stimuli through a bank of **NeuromodNeuron** (NIF) units over a fixed number of internal timesteps, then emits a sparse **RoutingDecision**.

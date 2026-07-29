@@ -1,5 +1,9 @@
 # synaptic-mesh
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **SNN wiring, topology generation, and temporal delay infrastructure.**
 
 **Edition:** 2024 | **License:** MIT OR Apache-2.0 | **Deps:** `serde` only (runtime)

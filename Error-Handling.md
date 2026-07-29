@@ -1,5 +1,9 @@
 # Error Handling
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ```rust
 pub type Result<T> = std::result::Result<T, MeshError>;
 ```
