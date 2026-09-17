@@ -4,7 +4,7 @@
 
 **SNN wiring, topology generation, and temporal delay infrastructure.**
 
-**Version:** 0.3.0 (first crates.io publish) | **Edition:** 2024 | **License:** MIT OR Apache-2.0 | **Runtime deps:** `serde`, `sha2` | **MSRV:** 1.98.1
+**Version:** 0.3.0 (release prepared for first crates.io publish) | **Edition:** 2024 | **License:** MIT OR Apache-2.0 | **Runtime deps:** `serde`, `sha2` | **MSRV:** 1.98.1
 
 The Cargo package is **`synaptic-wiring`** (renamed from `synaptic-mesh` in
 0.3.0; GitHub redirects the former `Limen-Neural/synaptic-mesh` URL). It
@@ -43,8 +43,9 @@ right target on the right tick.
 | `RoutingPolicy`, `NeuronStateSnapshot` | Adaptation-aware scoring |
 | Types | `NeuronId`, `DelayTicks`, `Polarity`, `SynapseDescriptor`, … |
 
-Deprecated aliases still exported: `AhlRouter` (= `ChannelRouter`),
-`AHL_NUM_CHANNELS`, `TelemetrySnapshot` (= `NeuronStateSnapshot`).
+Former aliases `AhlRouter`, `AHL_NUM_CHANNELS`, and `TelemetrySnapshot` were
+removed and are **not** exported — use `ChannelRouter`,
+`RouterConfig.channel_count`, and `NeuronStateSnapshot`.
 
 ## Start Here
 

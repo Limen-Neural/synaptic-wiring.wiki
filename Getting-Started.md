@@ -4,7 +4,7 @@
 
 ## Install
 
-`0.3.0` is the first crates.io release (renamed from `synaptic-mesh`):
+`0.3.0` is the release prepared for the first crates.io publish (renamed from `synaptic-mesh`):
 
 ```toml
 [dependencies]

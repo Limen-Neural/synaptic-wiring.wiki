@@ -45,7 +45,7 @@ construction rejects non-finite weights.
 
 ```rust
 let digest = graph.topology_digest();
-println!("{digest}"); // e.g. "topology-digest:v1:<64 hex chars>"
+println!("{digest}"); // e.g. "synaptic-wiring.topology.digest.v1:sha256:<64 hex chars>"
 ```
 
 ## Types (`types`)

@@ -57,12 +57,11 @@ rejected before any router state mutates
 Adaptation APIs include `apply_feedback`, `set_global_gain`, `weight_matrix`,
 `fatigue`, etc.
 
-## Deprecated aliases
+## Removed aliases
 
-| Alias | Prefer |
-|-------|--------|
-| `AhlRouter` | `ChannelRouter` |
-| `AHL_NUM_CHANNELS` (3) | `RouterConfig.channel_count` |
+The former `AhlRouter` / `AHL_NUM_CHANNELS` aliases were removed in the #7
+router generalization and are **not** exported. Use `ChannelRouter` and
+`RouterConfig.channel_count`.
 
 ## Boundary
 

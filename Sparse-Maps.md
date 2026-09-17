@@ -34,7 +34,8 @@ indices rather than performing lossy casts (`N` may not exceed
 |------|------|
 | `NeuronStateSnapshot` | Per-neuron adaptation / error tracking |
 | `RoutingPolicy` | Score = base weight − adaptation penalty + error bonus; `should_activate` |
-| `TelemetrySnapshot` | Deprecated alias of `NeuronStateSnapshot` |
+
+(The former `TelemetrySnapshot` alias was removed; use `NeuronStateSnapshot`.)
 
 ```rust
 let score = policy.score(neuron, &snapshot, base_weight);
