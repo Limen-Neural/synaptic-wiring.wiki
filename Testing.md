@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ```bash
 cargo test
 ```
@@ -14,23 +12,29 @@ cargo test
 |------|------|
 | `src/**` unit tests | Graph, mesh, delay, router, sparse |
 | `src/tests.rs` | Integration-style crate tests |
-| Dev-dep `serde_json` | Serialization checks where needed |
+| `tests/propagate_contract.rs` | Deterministic consumer contract for `SynapticMesh::propagate` |
+| `tests/checkpoint_resume/` | Seeded property/fuzz: restored mesh continues tick-for-tick identically with spikes in flight |
+| Dev-deps `serde_json`, `postcard` | Checkpoint round-trips over JSON + postcard |
 
 Notable semantics covered:
 
-- Layered multi-hop via re-thresholding currents  
-- Inhibitory fraction validation  
-- Descriptor index edge cases (`neuron_count = 0` saturating math)  
+- Layered multi-hop via re-thresholding currents
+- Inhibitory fraction validation
+- Descriptor index edge cases (`neuron_count = 0` saturating math)
+- Checkpoint resume equivalence: generated graphs, signed weights, empty ticks, max-delay capacity, checkpoint-before-delivery, JSON + postcard restore, persisted regression seeds (a documented ignored nightly profile via `CHECKPOINT_RESUME_CASES`)
+- Invalid checkpoints stay rejected by the load-path tests rather than being normalized
+
+## Benches
+
+Criterion cases (`benches/propagate.rs`) for 16 / 256 / 4096 neurons with short
+and long delays, comparing allocating vs caller-buffer propagation.
 
 ## Related
 
 - [CI and Quality](CI-and-Quality)
 
-
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `1486191` (main)*
-*Devin DeepWiki: commit `14861916` · [synaptic-mesh](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-mesh?branch=main)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI*
+*Package tip reference: `5f70762` (main)*

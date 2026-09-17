@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 **Module:** `src/mesh.rs` — primary orchestrator.
 
 ## Construction
@@ -19,7 +17,7 @@ Owns: `SynapticGraph` + `SpikeDelayBuffer` + tick counter.
 
 ```rust
 // Binary spikes this tick
-let currents: Vec<f32> = mesh.propagate(&spikes)?.to_vec(); // length N
+let currents: Vec<f32> = mesh.propagate(&spikes)?; // length N
 
 // Graded activations
 let currents = mesh.propagate_graded(&activations)?;
@@ -29,8 +27,42 @@ let currents = mesh.propagate_graded(&activations)?;
 |--------|--------|--------|
 | `propagate` | `&[bool]` length N | `Vec<f32>` currents |
 | `propagate_graded` | `&[f32]` length N | `Vec<f32>` currents |
+| `propagate_into` | `&[bool]` + `&mut [f32]` length N | `()` — writes in place |
+| `propagate_graded_into` | `&[f32]` + `&mut [f32]` length N | `()` — writes in place |
 
-**One-hop per call:** schedules deliveries from this tick’s sources; returned vector is what arrives **now** (including delayed events from earlier ticks). Multi-hop feed-forward tests re-threshold currents into spikes across ticks.
+The `*_into` variants are the allocation-reusing path: wrong-sized or
+non-finite input is rejected **before** any tick, delay-buffer, or output
+mutation, and after `new()` a successful reuse-path tick performs no heap
+allocations.
+
+**One-hop per call:** schedules deliveries from this tick's sources; the
+returned vector is what arrives **now** (including delayed events from earlier
+ticks). Multi-hop feed-forward tests re-threshold currents into spikes across
+ticks.
+
+The propagate contract is pinned by `tests/propagate_contract.rs` — a
+deterministic consumer contract over a fixed four-neuron graph asserting
+destination, sign, magnitude, and delivery tick of every spike, plus co-arrival
+summing, one-hop semantics, and replay after `reset()`.
+
+## Topology digest
+
+```rust
+let digest = mesh.topology_digest(); // TopologyDigest, printable
+```
+
+Schema-versioned SHA-256 of the canonical logical graph — same inputs used in
+manifests and cross-runtime comparisons as
+[`SynapticGraph::topology_digest`](Topology#topology-digest).
+
+## Checkpoints
+
+Mesh, graph, and delay buffer serialize via serde. Deserialization validates
+mesh-checkpoint and delay-buffer invariants — invalid checkpoints are rejected
+by the load path, never silently repaired. Resume equivalence with spikes in
+flight is covered by seeded property/fuzz tests (`tests/checkpoint_resume/`),
+asserting a restored mesh continues tick-for-tick identically to the live one
+(currents, tick, queued deliveries) over JSON and postcard encodings.
 
 ## Introspection
 
@@ -41,6 +73,7 @@ let currents = mesh.propagate_graded(&activations)?;
 | `sparsity()` / `mean_degree()` / `max_delay()` | Stats |
 | `graph()` | Borrow topology |
 | `reset()` | Clear delay state / tick |
+| `topology_digest()` | Graph fingerprint |
 | `to_gpu_arrays()` | Export CSR-ish arrays for device consumers |
 
 ## Related
@@ -49,11 +82,8 @@ let currents = mesh.propagate_graded(&activations)?;
 - [Delays](Delays)
 - [Error Handling](Error-Handling)
 
-
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `1486191` (main)*
-*Devin DeepWiki: commit `14861916` · [synaptic-mesh](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-mesh?branch=main)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI*
+*Package tip reference: `5f70762` (main)*

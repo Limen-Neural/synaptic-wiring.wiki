@@ -2,17 +2,18 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 **Module:** `src/sparse.rs`
 
 ## `SparseSynapticMap<const N: usize>`
 
-CSR-style sparse weight matrix for fixed neuron count `N`.
+CSR-style sparse weight matrix for fixed neuron count `N`. Column indices are
+`u16`: constructors and insertion APIs reject out-of-range or non-`u16`
+indices rather than performing lossy casts (`N` may not exceed
+`MAX_SPARSE_NEURONS` = `u16::MAX + 1`).
 
 | API | Role |
 |-----|------|
-| `new` / `from_dense` / `from_adjacency` | Build |
+| `new` / `from_dense` / `from_adjacency` | Build (fallible) |
 | `get_row` / `get_weight` / `set_weight` | Access |
 | `nnz` / `sparsity` | Density stats |
 | `to_dense` / `to_gpu_arrays` | Export |
@@ -21,11 +22,11 @@ CSR-style sparse weight matrix for fixed neuron count `N`.
 
 `SparseSynapticMapBuilder<N>`:
 
-- `connect(from, to, weight)`  
-- `with_self_weight` / `with_self_connections`  
-- `with_lateral_inhibition`  
-- `with_sparsity_threshold`  
-- `build()`  
+- `connect(from, to, weight)`
+- `with_self_weight` / `with_self_connections`
+- `with_lateral_inhibition`
+- `with_sparsity_threshold`
+- `build()`
 
 ## Adaptation-aware routing
 
@@ -45,11 +46,8 @@ if policy.should_activate(score) { /* … */ }
 - [Channel Router](Channel-Router)
 - [Topology](Topology)
 
-
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `1486191` (main)*
-*Devin DeepWiki: commit `14861916` · [synaptic-mesh](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-mesh?branch=main)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI*
+*Package tip reference: `5f70762` (main)*
