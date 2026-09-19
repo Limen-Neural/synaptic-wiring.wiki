@@ -22,6 +22,6 @@ Lives in `src/router.rs` as a **router-internal** integrative fixed-threshold (N
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI*
-*Package tip reference: `5f70762` (main)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `f9815a6` (main)*

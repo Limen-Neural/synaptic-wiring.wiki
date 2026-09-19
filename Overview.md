@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Wiki map for **Limen-Neural/synaptic-wiring**, grounded in package `main` @ `5f70762`.
+Wiki map for **Limen-Neural/synaptic-wiring**, grounded in package `main` @ `f9815a6`.
 
 ## One-line mission
 
@@ -31,6 +31,6 @@ owning full neuron model libraries.
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI*
-*Package tip reference: `5f70762` (main)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `f9815a6` (main)*
