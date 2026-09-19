@@ -1,6 +1,6 @@
 # synaptic-wiring
 
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-mesh?branch=main)
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-wiring?branch=main)
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
@@ -100,4 +100,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Updated by: Devin (Cognition)*
 *Package tip reference: `f9815a6` (main)*
 
-*Devin DeepWiki: [synaptic-mesh](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-mesh?branch=main) @ `f9815a6`*
+*Devin DeepWiki: [synaptic-wiring](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-wiring?branch=main) @ `f9815a6`*
