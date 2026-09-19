@@ -101,3 +101,34 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Package tip reference: `f9815a6` (main)*
 
 *Devin DeepWiki: [synaptic-wiring](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-wiring?branch=main) @ `f9815a6`*
+
+## Devin DeepWiki mirror
+
+Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `f9815a6`, branch `main`) by **Devin (Cognition)**.
+
+- [1. Overview](deepwiki/1-Overview)
+- [1.1. Getting Started & Public API](deepwiki/1.1-Getting-Started-Public-API)
+- [1.2. Release History and Versioning](deepwiki/1.2-Release-History-and-Versioning)
+- [2. Core Runtime: SynapticMesh](deepwiki/2-Core-Runtime-SynapticMesh)
+- [2.1. Propagation APIs and Tick Semantics](deepwiki/2.1-Propagation-APIs-and-Tick-Semantics)
+- [2.2. Spike Delay Buffer (Ring Buffer)](deepwiki/2.2-Spike-Delay-Buffer-Ring-Buffer)
+- [2.3. Core Types and Error Model](deepwiki/2.3-Core-Types-and-Error-Model)
+- [2.4. Checkpointing and Serde State Restoration](deepwiki/2.4-Checkpointing-and-Serde-State-Restoration)
+- [3. Topology Subsystem](deepwiki/3-Topology-Subsystem)
+- [3.1. SynapticGraph and CSR Representation](deepwiki/3.1-SynapticGraph-and-CSR-Representation)
+- [3.2. Topology Generators](deepwiki/3.2-Topology-Generators)
+- [3.3. Wiring Rules, Dale's Law and Delay Assignment](deepwiki/3.3-Wiring-Rules-Dales-Law-and-Delay-Assignment)
+- [3.4. Topology Digest](deepwiki/3.4-Topology-Digest)
+- [4. Sparse Maps and Channel Routing](deepwiki/4-Sparse-Maps-and-Channel-Routing)
+- [4.1. ChannelRouter and RouterConfig](deepwiki/4.1-ChannelRouter-and-RouterConfig)
+- [4.2. Neuromodulation and Plasticity](deepwiki/4.2-Neuromodulation-and-Plasticity)
+- [4.3. SparseSynapticMap (CSR)](deepwiki/4.3-SparseSynapticMap-CSR)
+- [5. Testing, Benchmarks and Quality Gates](deepwiki/5-Testing-Benchmarks-and-Quality-Gates)
+- [5.1. Propagation Contract Tests](deepwiki/5.1-Propagation-Contract-Tests)
+- [5.2. Checkpoint Resume Property Suite](deepwiki/5.2-Checkpoint-Resume-Property-Suite)
+- [5.3. Benchmarks and Unit Test Module](deepwiki/5.3-Benchmarks-and-Unit-Test-Module)
+- [6. Build, CI and Project Tooling](deepwiki/6-Build-CI-and-Project-Tooling)
+- [6.1. Cargo Manifest, Profiles and Dependencies](deepwiki/6.1-Cargo-Manifest-Profiles-and-Dependencies)
+- [6.2. CI Workflows and Packaging Validation](deepwiki/6.2-CI-Workflows-and-Packaging-Validation)
+- [6.3. Code Quality, Licensing and Review Gates](deepwiki/6.3-Code-Quality-Licensing-and-Review-Gates)
+- [7. Glossary](deepwiki/7-Glossary)
