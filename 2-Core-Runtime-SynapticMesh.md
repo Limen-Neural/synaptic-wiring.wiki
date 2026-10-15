@@ -34,10 +34,10 @@ graph TD
     subgraph Code_Entities
         SM["SynapticMesh (src/mesh.rs)"]
         SG["SynapticGraph (src/topology/graph.rs)"]
-        SDB["SpikeDelayBuffer (src/delay.rs)"]
+        SDB["SpikeDelayBuffer (src/delay/ring_buffer.rs)"]
     end
 ```
-*Sources: [src/mesh.rs:37-63](), [src/topology/graph.rs:1-50](), [src/delay.rs:1-50]()*
+*Sources: [src/mesh.rs:37-63](), [src/topology/graph.rs:1-50](), [src/delay/ring_buffer.rs:1-50]()*
 
 ---
 
@@ -53,11 +53,11 @@ For full details on return contracts, zero-allocation requirements, and error at
 
 ## 2.2 Spike Delay Buffer (Ring Buffer)
 
-Temporal axonal delays are managed via a dedicated ring buffer implementation located in `[src/delay.rs]()`. This component handles the injection of incoming spikes, advancement of the ring pointer per tick, and the draining of delayed spikes ready for synaptic integration. It enforces strict capacity and `max_delay` validation rules.
+Temporal axonal delays are managed via a dedicated ring buffer implementation located in `[src/delay/ring_buffer.rs]()`. This component handles the injection of incoming spikes, advancement of the ring pointer per tick, and the draining of delayed spikes ready for synaptic integration. It enforces strict capacity and `max_delay` validation rules.
 
 For full details on the buffer design, inject/drain algorithms, and capacity bounds, see [Spike Delay Buffer (Ring Buffer)](#2.2).
 
-*Sources: [src/delay.rs:1-100]()*
+*Sources: [src/delay/ring_buffer.rs:1-100]()*
 
 ---
 
@@ -83,19 +83,26 @@ For full details on proxy layouts, deserialization validation, and JSON/postcard
 
 ## Subsystem Collaboration Flow
 
+One call to `propagate_into` (the allocating `propagate` wraps it) is one tick. Spikes are injected into the delay ring at their synapse's delay offset, then the current-tick slot is drained into the caller's buffer and the ring advances, so a `delay = 0` synapse delivers on the same call and a `delay = d` synapse delivers `d` ticks later. Length mismatches are rejected before any mutation; on `Err` the tick, delay buffer, and output are unchanged.
+
 ```mermaid
 sequenceDiagram
-    participant Caller as "Caller"
-    participant Mesh as "SynapticMesh"
-    participant Buffer as "SpikeDelayBuffer"
-    participant Graph as "SynapticGraph"
+    participant Caller
+    participant Mesh as SynapticMesh
+    participant Graph as SynapticGraph (CSR)
+    participant Buffer as SpikeDelayBuffer
 
-    Caller->>Mesh: "propagate(spikes)"
-    Mesh->>Buffer: "advance_and_drain()"
-    Buffer-->>Mesh: "active_spikes"
-    Mesh->>Graph: "csr_matrix_multiplication()"
-    Graph-->>Mesh: "synaptic_currents"
-    Mesh->>Buffer: "inject(new_spikes)"
-    Mesh-->>Caller: "currents_vector"
+    Caller->>Mesh: propagate_into(source_spikes, output)
+    Mesh->>Mesh: require_len(source_spikes, n), require_len(output, n)
+    loop each src where source_spikes[src] is true
+        Mesh->>Graph: outgoing(src)
+        Graph-->>Mesh: (target, weight, delay, polarity)
+        Mesh->>Buffer: inject(target, weight, delay)
+    end
+    Mesh->>Buffer: drain_current_tick_into(output)
+    Buffer-->>Mesh: this tick's summed currents
+    Mesh->>Buffer: advance()
+    Mesh->>Mesh: tick += 1
+    Mesh-->>Caller: Ok(())
 ```
-*Sources: [src/mesh.rs:174-250](), [src/delay.rs:50-150](), [src/topology/graph.rs:50-120]()*
+*Sources: [src/mesh.rs:298-317](), [src/delay/ring_buffer.rs]()*

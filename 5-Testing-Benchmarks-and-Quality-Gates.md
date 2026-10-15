@@ -88,6 +88,6 @@ graph TD
 Sources: [REVIEW.md:44-76]()
 
 ### Build Profiles and MSRV Pinning
-`Cargo.toml` defines four specific build profiles (`dev`, `test`, `release`, and `bench`) tuned for compilation speed, test throughput, binary release optimization, and profiling retention respectively [REVIEW.md:27-39]. Furthermore, the MSRV is strictly pinned to `1.98.1` across `Cargo.toml`, `rust-toolchain.toml`, `README.md`, and CI workflow configurations to prevent toolchain drift [REVIEW.md:7-15].
+`Cargo.toml` defines four specific build profiles (`dev`, `test`, `release`, and `bench`) tuned for compilation speed, test throughput, binary release optimization, and profiling retention respectively [REVIEW.md:27-39]. Furthermore, the MSRV is strictly pinned to `1.99.0` across `Cargo.toml`, `rust-toolchain.toml`, `README.md`, and CI workflow configurations to prevent toolchain drift [REVIEW.md:7-15].
 
 Sources: [REVIEW.md:7-42]()

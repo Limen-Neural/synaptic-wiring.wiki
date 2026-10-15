@@ -29,11 +29,11 @@ For details, see [SynapticGraph and CSR Representation](#3.1).
 
 ```mermaid
 graph TD
-    A["SynapticDescriptorCollection"] -->| "SynapticGraph::from_descriptors" | B["SynapticGraph"]
-    B -->| "CSR Layout" | C["RowOffsets_CSR"]
-    B -->| "CSR Layout" | D["ColIndices_CSR"]
-    B -->| "CSR Layout" | E["Weights_And_Delays"]
-    B -->| "Export" | F["GPUArrayExport"]
+    A["SynapticDescriptorCollection"] -->|"SynapticGraph::from_descriptors"| B["SynapticGraph"]
+    B -->|"CSR Layout"| C["RowOffsets_CSR"]
+    B -->|"CSR Layout"| D["ColIndices_CSR"]
+    B -->|"CSR Layout"| E["Weights_And_Delays"]
+    B -->|"Export"| F["GPUArrayExport"]
 
     subgraph "Code Entity Space"
         B
@@ -59,10 +59,10 @@ For details, see [Topology Generators](#3.2).
 
 ```mermaid
 graph TD
-    A["GeneratorParameters"] -->| "generate_small_world" | B["SynapticGraph"]
-    A -->| "generate_scale_free" | B
-    A -->| "generate_random" | B
-    A -->| "generate_layered" | B
+    A["GeneratorParameters"] -->|"generate_small_world"| B["SynapticGraph"]
+    A -->|"generate_scale_free"| B
+    A -->|"generate_random"| B
+    A -->|"generate_layered"| B
 
     subgraph "Code Entity Space"
         B
@@ -81,8 +81,8 @@ For details, see [Wiring Rules, Dale's Law and Delay Assignment](#3.3).
 
 ```mermaid
 graph TD
-    A["UnprocessedGraph"] -->| "apply_dale_polarity" | B["PolarityEnforcedGraph"]
-    B -->| "assign_delays" | C["FullyWiredGraph"]
+    A["UnprocessedGraph"] -->|"apply_dale_polarity"| B["PolarityEnforcedGraph"]
+    B -->|"assign_delays"| C["FullyWiredGraph"]
 
     subgraph "Code Entity Space"
         A
@@ -102,9 +102,9 @@ For details, see [Topology Digest](#3.4).
 
 ```mermaid
 graph TD
-    A["SynapticGraph"] -->| "TopologyDigest::from_graph" | B["canonical_edges"]
-    B -->| "Sort & Encode" | C["HashPreprint_V1"]
-    C -->| "Sha256::digest" | D["TopologyDigest"]
+    A["SynapticGraph"] -->|"TopologyDigest::from_graph"| B["canonical_edges"]
+    B -->|"Sort & Encode"| C["HashPreprint_V1"]
+    C -->|"Sha256::digest"| D["TopologyDigest"]
 
     subgraph "Code Entity Space"
         A

@@ -28,9 +28,9 @@ Sources: [src/router.rs:1-16](), [src/sparse.rs:3-18]()
 
 ## ChannelRouter and RouterConfig
 
-The `ChannelRouter` implementation in `src/router.rs` provides a domain-agnostic spiking neural network router. It integrates signal pulses across a bank of internal neuromodulatory units (`NeuromodNeuron`) to produce a sparse routing mask. The behavior and bounds of the router are governed by `RouterConfig`, which validates channel counts up to `MAX_ROUTER_CHANNELS` and execution timesteps up to `MAX_ROUTING_TIMESTEPS` [src/router.rs:27-40](), [src/router.rs:121-140]().
+The `ChannelRouter` implementation in `src/router.rs` provides a domain-agnostic spiking neural network router. It integrates signal pulses across a bank of internal neuromodulatory units (`NeuromodNeuron`) to produce a sparse routing mask. The behavior and bounds of the router are governed by `RouterConfig`, which validates channel counts up to `MAX_ROUTER_CHANNELS` and execution timesteps up to `MAX_ROUTING_TIMESTEPS` [src/router.rs:27-59](), [src/router.rs:140-159]().
 
-The routing pipeline supports standard signal routing via `route` as well as modulated execution via `route_modulated`, incorporating fatigue, lateral inhibition through signed cross-weights, and dynamic gain adaptation [src/router.rs:121-178]().
+The routing pipeline supports standard signal routing via `route` as well as modulated execution via `route_modulated`, incorporating fatigue, lateral inhibition through signed cross-weights, and dynamic gain adaptation [src/router.rs:140-197]().
 
 For details, see [ChannelRouter and RouterConfig](#4.1).
 
@@ -43,11 +43,11 @@ graph TD
     CR --> RT["route / route_modulated"]
     RT --> MASK["Routing Mask Output"]
 
-    subclassDef default fill:none,stroke:#000,stroke-width:1px;
+    classDef default fill:none,stroke:#000,stroke-width:1px;
 ```
-Sources: [src/router.rs:27-140]()
+Sources: [src/router.rs:27-159]()
 
-Sources: [src/router.rs:5-40](), [src/router.rs:121-140]()
+Sources: [src/router.rs:5-59](), [src/router.rs:140-159]()
 
 ---
 
@@ -55,7 +55,7 @@ Sources: [src/router.rs:5-40](), [src/router.rs:121-140]()
 
 Neuromodulation in the routing subsystem is driven by `NeuromodState` and integration neurons that respond to global neuromodulatory levels such as dopamine, cortisol, and serotonin. These modulators alter effective membrane thresholds, leak rates, and synaptic weights dynamically.
 
-The subsystem implements use-it-or-lose-it plasticity, where inactive channels experience weight decay towards a baseline, while active channels undergo dopamine-gated potentiation. Feedback mechanisms allow external systems to reinforce or inhibit specific channel pathways [src/router.rs:8-11](), [src/router.rs:173-178]().
+The subsystem implements use-it-or-lose-it plasticity, where inactive channels experience weight decay towards a baseline, while active channels undergo dopamine-gated potentiation. Feedback mechanisms allow external systems to reinforce or inhibit specific channel pathways [src/router.rs:8-11](), [src/router.rs:192-197]().
 
 For details, see [Neuromodulation and Plasticity](#4.2).
 
@@ -68,11 +68,11 @@ graph TD
     INT -->|Fires| FIRE["check_fire()"]
     FIRE -->|Applies Feedback| FB["apply_feedback()"]
 
-    subclassDef default fill:none,stroke:#000,stroke-width:1px;
+    classDef default fill:none,stroke:#000,stroke-width:1px;
 ```
-Sources: [src/router.rs:48-119]()
+Sources: [src/router.rs:67-138]()
 
-Sources: [src/router.rs:8-11](), [src/router.rs:40-120]()
+Sources: [src/router.rs:8-11](), [src/router.rs:59-139]()
 
 ---
 
@@ -93,7 +93,7 @@ graph TD
     SSM --> VAL["values Vec:f32"]
     SSM --> BUILD["try_from_dense / try_from_adjacency"]
 
-    subclassDef default fill:none,stroke:#000,stroke-width:1px;
+    classDef default fill:none,stroke:#000,stroke-width:1px;
 ```
 Sources: [src/sparse.rs:35-162]()
 

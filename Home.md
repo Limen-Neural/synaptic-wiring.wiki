@@ -1,3 +1,5 @@
+![banner](images/banner.jpg)
+
 # synaptic-wiring
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/synaptic-wiring?branch=main)
@@ -8,6 +10,8 @@
 
 **SNN wiring, topology generation, and temporal delay infrastructure.**
 
+Crate `synaptic-wiring` **0.3.0** on crates.io · edition 2024 · **MSRV Rust 1.99.0** (`Cargo.toml` `rust-version`, `rust-toolchain.toml`, CI and coverage pins, README all agree) · runtime deps `serde` and `sha2` · license MIT OR Apache-2.0.
+
 
 
 
@@ -17,7 +21,7 @@
 | Delays | Per-synapse `DelayTicks` + `SpikeDelayBuffer` |
 | Mesh | `SynapticMesh::propagate` / `propagate_graded` + allocation-free `*_into` variants |
 | Sparse maps | CSR `SparseSynapticMap` + builder |
-| Router | `ChannelRouter` / `RouterConfig::validate` / `try_with_config` |
+| Router | `ChannelRouter` / `RouterConfig::validate` / `try_with_config`; on `main` (unreleased) typed `SynapticDrive` / `ModulationGain` / `ChannelIndex` args (#89) |
 | Wiring | Dale's law polarity, distance-based rules |
 
 > Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `f9815a65`, branch `main`) by **Devin (Cognition)** against `main` @ `f9815a6`.
@@ -69,6 +73,6 @@
 
 ---
 
-*Last updated: 2026-09-18*
-*Updated by: Devin (Cognition)*
-*Package tip reference: `f9815a6` (main)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot) — MSRV 1.99.0, exclude list, router refactor (#89), README badges (#91), citation line remap, Mermaid fixes; earlier mirror by Devin (Cognition)*
+*Package tip reference: `2f7c0ee` (main)*

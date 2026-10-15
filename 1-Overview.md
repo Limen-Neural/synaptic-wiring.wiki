@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 `synaptic-wiring` is the connectivity and temporal delay infrastructure layer for Spiking Neural Networks (SNNs). It answers the questions of *which neuron connects to which*, *how strongly*, and *how long the spike takes to arrive*. The crate provides deterministic topology generators, axonal delay management via high-performance ring buffers, biological constraints such as Dale's law, and compressed sparse row (CSR) weight matrices suitable for CPU or GPU evaluation. 
 
-The crate explicitly excludes neuron integration models (such as LIF or Izhikevich) and learning rules, leaving those concerns to the consuming application or dedicated neuron-model crates [README.md:15-46](), [src/lib.rs:3-64]().
+The crate explicitly excludes neuron integration models (such as LIF or Izhikevich) and learning rules, leaving those concerns to the consuming application or dedicated neuron-model crates [README.md:20-51](), [src/lib.rs:3-64]().
 
 ### Crate Module Map and Architecture
 
@@ -50,7 +50,7 @@ graph TD
     Classifier -.-> router
 ```
 
-Sources: [src/lib.rs:43-151](), [README.md:48-56]()
+Sources: [src/lib.rs:43-151](), [README.md:53-61]()
 
 ---
 
@@ -63,11 +63,11 @@ This child page covers installation procedures, the Minimum Supported Rust Versi
 
 For details, see [Getting Started & Public API](#1.1).
 
-Sources: [README.md:69-115](), [src/lib.rs:146-180]()
+Sources: [README.md:74-120](), [src/lib.rs:146-180]()
 
 ### 1.2. Release History and Versioning
 This child page details the evolution of the crate through its `CHANGELOG.md`, documenting the crate rename from `synaptic-mesh` to `synaptic-wiring`, breaking API changes across versions, and the CI release automation workflows that govern registry publication and Linear issue synchronization.
 
 For details, see [Release History and Versioning](#1.2).
 
-Sources: [CHANGELOG.md:1-86](), [README.md:21-25]()
+Sources: [CHANGELOG.md:1-112](), [README.md:26-30]()

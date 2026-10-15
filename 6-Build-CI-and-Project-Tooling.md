@@ -25,7 +25,7 @@ For deep technical details, see the child pages:
 ---
 
 ## Cargo Manifest, Profiles and Dependencies
-The project manifest configures package metadata, publishing exclusions, and compilation profiles tailored for neural network simulation performance. The MSRV is strictly pinned to `1.98.1` across configurations [Cargo.toml:1-10](). To prevent bulky publishes, non-source assets like documentation, CI files, and config files are excluded from `.crate` archives [Cargo.toml:22-34]().
+The project manifest configures package metadata, publishing exclusions, and compilation profiles tailored for neural network simulation performance. The MSRV is strictly pinned to `1.99.0` across configurations [Cargo.toml:1-10](). To prevent bulky publishes, non-source assets like documentation, CI files, and config files are excluded from `.crate` archives [Cargo.toml:22-34]().
 
 Four distinct build profiles are defined to optimize iteration speed, test execution, release binary size, and benchmarking accuracy [Cargo.toml:57-83]().
 
