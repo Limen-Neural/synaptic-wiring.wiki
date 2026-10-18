@@ -25,9 +25,9 @@ For deep technical details, see the child pages:
 ---
 
 ## Cargo Manifest, Profiles and Dependencies
-The project manifest configures package metadata, publishing exclusions, and compilation profiles tailored for neural network simulation performance. The MSRV is strictly pinned to `1.99.0` across configurations [Cargo.toml:1-10](). To prevent bulky publishes, non-source assets like documentation, CI files, and config files are excluded from `.crate` archives [Cargo.toml:22-34]().
+The project manifest configures package metadata, publishing exclusions, and compilation profiles tailored for neural network simulation performance. The MSRV is strictly pinned to `1.99.0` across configurations [Cargo.toml:1-10](). To prevent bulky publishes, non-source assets like documentation, CI files, and config files are excluded from `.crate` archives [Cargo.toml:22-35]().
 
-Four distinct build profiles are defined to optimize iteration speed, test execution, release binary size, and benchmarking accuracy [Cargo.toml:57-83]().
+Four distinct build profiles are defined to optimize iteration speed, test execution, release binary size, and benchmarking accuracy [Cargo.toml:58-84]().
 
 ```mermaid
 graph TD
@@ -46,7 +46,7 @@ graph TD
 
 For details, see [Cargo Manifest, Profiles and Dependencies](#6.1).
 
-Sources: `[Cargo.toml:1-83]()`
+Sources: `[Cargo.toml:1-84]()`
 
 ---
 
@@ -81,7 +81,7 @@ Project hygiene relies on automated static analysis, license verification, and r
 
 For details, see [Code Quality, Licensing and Review Gates](#6.3).
 
-Sources: `[Cargo.toml:22-34]()`, `[.github/workflows/ci.yml:92-98]()`
+Sources: `[Cargo.toml:22-35]()`, `[.github/workflows/ci.yml:92-98]()`
 
 ---
 

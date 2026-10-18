@@ -73,6 +73,6 @@ Crate `synaptic-wiring` **0.3.0** on crates.io · edition 2024 · **MSRV Rust 1.
 
 ---
 
-*Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot) — MSRV 1.99.0, exclude list, router refactor (#89), README badges (#91), citation line remap, Mermaid fixes; earlier mirror by Devin (Cognition)*
-*Package tip reference: `2f7c0ee` (main)*
+*Last updated: 2026-10-18*
+*Updated by: Wiki Keeper (Grok Bot) — Claude `@claude` workflow and `CLAUDE.md` exclude (#93); MSRV 1.99.0, exclude list, router refactor (#89), README badges (#91), citation line remap, Mermaid fixes; earlier mirror by Devin (Cognition)*
+*Package tip reference: `189dbc5` (main)*
